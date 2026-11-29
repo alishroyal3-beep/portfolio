@@ -60,8 +60,8 @@ h2{font:clamp(32px,9vw,44px)/1.1 Lobster,cursive;margin:0;color:var(--cream);tex
 .pol{position:relative;display:block;background:#fffaf5;padding:12px 12px 52px;border-radius:6px;box-shadow:0 20px 40px rgba(0,0,0,.5);cursor:pointer;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .pol:active{transform:scale(.97)!important}
 .pol input{position:absolute;width:1px;height:1px;opacity:0}
-.pol .ph{width:100%;aspect-ratio:1;border-radius:3px;overflow:hidden;background:linear-gradient(135deg,#ffd6e4,#ffe9b8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#c4205e;font-weight:600;font-size:14px}
-.pol img{width:100%;height:100%;object-fit:cover;animation:develop 1.6s ease-out}
+.pol .ph{width:100%;aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:linear-gradient(135deg,#ffd6e4,#ffe9b8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#c4205e;font-weight:600;font-size:14px}
+.pol{margin:0}.pol img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}.pol.in img{animation:develop 1.8s ease-out}
 .pol .cap{position:absolute;left:0;right:0;bottom:12px;font:700 22px/1 Caveat,cursive;color:#7a1640}
 .pol .tape{position:absolute;top:-12px;left:50%;width:80px;height:24px;margin-left:-40px;background:rgba(255,207,90,.75);transform:rotate(-4deg)}
 .big{width:min(300px,82vw);transform:rotate(-3deg)}
@@ -159,14 +159,13 @@ h2{font:clamp(32px,9vw,44px)/1.1 Lobster,cursive;margin:0;color:var(--cream);tex
 
   <section>
     <h2 class="reveal">Ең әдемі сәттер</h2>
-    <label class="pol big reveal" for="p1"><span class="tape"></span>
-      <span class="ph" id="ph1"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2.5h5L16 6"/></svg>Фото қосу</span>
+    <figure class="pol big reveal"><span class="tape"></span>
+      <span class="ph"><img src="1.jpg" alt="Умида" loading="eager"></span>
       <span class="cap">Біздің Умида</span>
-      <input type="file" id="p1" accept="image/*" data-t="ph1">
-    </label>
+    </figure>
     <div class="pair">
-      <label class="pol reveal" for="p2"><span class="ph" id="ph2"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Фото</span><span class="cap">Күлкі</span><input type="file" id="p2" accept="image/*" data-t="ph2"></label>
-      <label class="pol reveal" for="p3"><span class="ph" id="ph3"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Фото</span><span class="cap">Бақыт</span><input type="file" id="p3" accept="image/*" data-t="ph3"></label>
+      <figure class="pol reveal"><span class="ph"><img src="2.jpg" alt="Умида"></span><span class="cap">Күлкі</span></figure>
+      <figure class="pol reveal"><span class="ph"><img src="3.jpg" alt="Умида"></span><span class="cap">Бақыт</span></figure>
     </div>
   </section>
 
@@ -307,8 +306,6 @@ function buildName(){const el=$('#name');el.innerHTML='Умида'.split('').map
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.2});
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*.12+'s';io.observe(el)});
 
-/* photos */
-document.querySelectorAll('.pol input').forEach(inp=>inp.addEventListener('change',()=>{const f=inp.files&&inp.files[0];if(!f)return;const url=URL.createObjectURL(f),box=$('#'+inp.dataset.t);box.textContent='';const img=new Image();img.alt='Умиданың суреті';img.src=url;box.appendChild(img);const r=box.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,60,8)}));
 
 /* typewriter wish */
 const WISH='Қымбатты Умида! Бүгін сенің ең ерекше күнің. Саған зор денсаулық, шексіз бақыт пен махаббат тілеймін. Жүзіңнен күлкі кетпесін, көзіңдегі нұр сөнбесін. Барлық армандарың орындалып, әр күнің жарқын да қуанышқа толы болсын. Сен сияқты керемет жан тек ең жақсысына лайық!';
